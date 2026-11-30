@@ -152,7 +152,7 @@
   width: 840px;
   font-family: var(--font-text);
   font-weight: 400;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 19px;
 }
 
@@ -363,4 +363,32 @@
   .leave-btn {
     transition: none;
   }
+}
+
+
+/* ---------- About page: "EDEN'S ROMA" section (the long text under Our Values) ---------- */
+.about--tall { height: 1250px; }
+.about--tall .line--v { height: 1100px; }
+
+.block--eden { top: 500px; }
+
+.body-flow {
+  position: absolute;
+  top: 50px;
+  left: 27px;
+  width: 840px;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+}
+
+.body-flow p {
+  margin: 0 0 19px;
+}
+
+.body-flow .fine-print {
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 15px;
 }
