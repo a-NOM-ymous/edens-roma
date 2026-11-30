@@ -9,14 +9,28 @@
 </head>
 <body>
 
-  <!-- Header: logo + apple menu button -->
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
   <header class="site-header">
+    <!-- invisible layer behind the menu: clicking anywhere outside closes it -->
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
     <a class="logo" href="index.html">
       <img src="images/logo.png" alt="Eden's Roma">
     </a>
-    <a class="menu-button" href="#" aria-label="Open menu">
-      <img src="images/apple-menu.png" alt="">
-    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html">About</a>
+      <a href="#">Forum</a>
+      <a href="#">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
   </header>
 
   <main>

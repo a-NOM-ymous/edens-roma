@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Unmatch | Eden's Roma</title>
+  <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
+  <header class="site-header">
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Eden's Roma">
+    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="#">Forum</a>
+      <a href="#">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
+  </header>
+
+  <main class="about about--short">
+    <h1 class="about-title">How to Unmatch</h1>
+
+    <!-- red cross lines with diamond end caps -->
+    <span class="line line--h" aria-hidden="true"></span>
+    <span class="line line--v" aria-hidden="true"></span>
+
+    <!-- Side navigation for the About section -->
+    <nav class="side-nav" aria-label="About section">
+      <a href="about.html">About</a>
+      <a href="creation-of-program.html">Creation of<br>Program</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="how-to-unmatch.html" aria-current="page">How to<br>Unmatch</a>
+      <a href="more-information.html">More<br>Information</a>
+    </nav>
+
+    <section class="block block--can" aria-labelledby="can-title">
+      <h2 id="can-title">Can You Unmatch?</h2>
+      <p class="body-text body-text--plain">Yes, you can unmatch on EDEN&rsquo;S ROMA. Each person permitted to three unmatches. There will be no more unmatching after the third.</p>
+    </section>
+
+    <section class="block block--requirements" aria-labelledby="requirements-title">
+      <h2 id="requirements-title">Requirements</h2>
+      <p class="body-text body-text--plain">In order to apply for an unmatch you must provide evidence that you and your current partner have tried to make the relationship work for at least six months. You must also provide evidence that you and your current partner are not compatible with one another.</p>
+    </section>
+
+    <!-- Opens the "Are you sure?" pop-up below (no JavaScript: it uses the #leave link) -->
+    <a class="unmatch-button" href="#leave">Unmatch Forum</a>
+  </main>
+
+  <!-- "Leaving tab" pop-up: shown when the address ends in #leave -->
+  <div class="leave" id="leave" role="dialog" aria-modal="true" aria-labelledby="leave-text">
+    <a class="leave-scrim" href="#" aria-label="Close"></a>
+    <div class="leave-card">
+      <p id="leave-text" class="leave-line leave-line--1">You are to leave the website and enter the Unmatch Forum</p>
+      <p class="leave-line leave-line--2">Are you sure?</p>
+      <!-- Yes goes to the Forum page once it is built -->
+      <a class="leave-btn leave-btn--yes" href="forum.html">Yes</a>
+      <a class="leave-btn leave-btn--no" href="#">No</a>
+    </div>
+  </div>
+
+</body>
+</html>

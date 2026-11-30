@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline | Eden's Roma</title>
+  <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
+  <header class="site-header">
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Eden's Roma">
+    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="#">Forum</a>
+      <a href="#">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
+  </header>
+
+  <main class="about about--timeline">
+    <h1 class="about-title">Timeline</h1>
+
+    <!-- red cross lines with diamond end caps -->
+    <span class="line line--h" aria-hidden="true"></span>
+    <span class="line line--v" aria-hidden="true"></span>
+
+    <!-- Side navigation for the About section -->
+    <nav class="side-nav" aria-label="About section">
+      <a href="about.html">About</a>
+      <a href="creation-of-program.html">Creation of<br>Program</a>
+      <a href="timeline.html" aria-current="page">Timeline</a>
+      <a href="how-to-unmatch.html">How to<br>Unmatch</a>
+      <a href="more-information.html">More<br>Information</a>
+    </nav>
+
+    <section class="block block--world" aria-labelledby="world-title">
+      <h2 id="world-title">World Timeline</h2>
+      <img class="timeline-img" src="images/world-timeline.png"
+           alt="World timeline. 2030, 8.3 billion people: the first cases of a new strain of measles appear and lockdown slowly begins. 2050, 6.3 billion: death rates are at an all-time high and the measles strain gets a new name, The Red Plague. 2055, 5.2 billion: scientists create a vaccine and lockdown starts to lift. 2070, 5.0 billion: after so much isolation people have forgotten how to socialize, and a group of scientists creates a program to help increase the population. 2085, 4.7 billion: the program begins its trial period and test groups. 2110, 4.4 billion: the program officially releases. 2143, 5.1 billion: the current day.">
+    </section>
+
+    <section class="block block--person" aria-labelledby="person-title">
+      <h2 id="person-title">EDEN&rsquo;S ROMA Timeline</h2>
+      <img class="timeline-img" src="images/person-timeline.png"
+           alt="EDEN'S ROMA timeline by age. Age 6: Foundation Test, to help predict possible futures. Age 9: Foundation Test. Age 12: Foundation Test, the last time it will be taken. Age 15: Values Test begins, asking about morals and values. Age 18: Values Test. Age 21: Values Test, locking in morals and values. 21 and older: additional tests that people can retake if they feel their answers have drastically changed.">
+    </section>
+
+    <p class="timeline-note">90% of the required tests would be taken at school with a time frame dedicated strictly for this test. For kids that are home schooled, the responsibility falls onto the parent. After graduating high school the responsibility of taking the next few tests will be on set on the person themselves.</p>
+  </main>
+  

@@ -1,0 +1,366 @@
+/* =========================================================
+   Eden's Roma: About page
+   Built from Figma frame "About" (1440 x 1249, desktop)
+   Uses the header, colors and fonts from style.css
+   ========================================================= */
+
+:root {
+  /* Warbler Text is the body font in Figma. If it is not part of your
+     Adobe Fonts project, the Georgia fallback is used. */
+  --font-text: "warbler-text", "Warbler Text", Georgia, "Times New Roman", serif;
+
+  --line-thickness: 4px;   /* red cross lines */
+  --line-cap-size: 14px;   /* diamond end caps */
+}
+
+/* The page area starts right under the 165px header, so every top value
+   below is the Figma "y" minus 165. */
+.about {
+  position: relative;
+  width: var(--page-width);
+  height: 1084px; /* 165px header + 1084px = the 1249px Figma frame */
+  margin: 0 auto;
+}
+
+/* ---------- Title ---------- */
+.about-title {
+  position: absolute;
+  top: -20px;
+  left: 273px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 48px;
+  -webkit-text-stroke: var(--cesso-stroke) currentColor;
+  line-height: 58px;
+}
+
+/* ---------- Red cross lines ---------- */
+.line {
+  position: absolute;
+  background: var(--apple-red);
+}
+
+.line--h {
+  top: 44px;
+  left: 50px;
+  width: 1340px;
+  height: var(--line-thickness);
+}
+
+.line--v {
+  top: -20px;
+  left: 252px;
+  width: var(--line-thickness);
+  height: 724px;
+}
+
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  width: var(--line-cap-size);
+  height: var(--line-cap-size);
+  background: var(--apple-red);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* horizontal: caps at the left and right ends */
+.line--h::before { top: 50%; left: 0; }
+.line--h::after  { top: 50%; left: 100%; }
+
+/* vertical: caps at the top and bottom ends */
+.line--v::before { top: 0;    left: 50%; }
+.line--v::after  { top: 100%; left: 50%; }
+
+/* ---------- Side navigation ---------- */
+.side-nav {
+  position: absolute;
+  top: 67px;
+  left: 50px;
+  width: 205px;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 24px;
+  -webkit-text-stroke: 0.7px currentColor; /* side tabs have a slightly thicker stroke */
+  line-height: 29px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  outline: none;
+}
+
+/* ---------- Content blocks ---------- */
+.block {
+  position: absolute;
+  left: 273px;
+  width: 1043px;
+}
+
+.block--mission { top: 88px; }
+.block--values  { top: 294px; }
+
+.block h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 24px;
+  -webkit-text-stroke: var(--cesso-stroke) currentColor;
+  line-height: 29px;
+}
+
+/* the big line with the red bar beside it */
+.quote {
+  position: absolute;
+  top: 59px;
+  left: 27px;
+  width: 1016px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.quote::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -10px;
+  width: 4px;
+  height: 25px;
+  background: var(--apple-red);
+}
+
+.body-text {
+  position: absolute;
+  top: 117px;
+  left: 27px;
+  width: 840px;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 19px;
+}
+
+
+/* =========================================================
+   Sub pages: Creation of Program, Timeline, How to Unmatch,
+   More Information. Each page sets its own height and where
+   its blocks start (Figma y minus 165).
+   ========================================================= */
+
+/* ---------- Page heights + red vertical line length ---------- */
+.about--creation { height: 1180px; }                 /* 1345px frame */
+.about--creation .line--v { height: 950px; }
+
+.about--timeline { height: 1895px; }                 /* 2060px frame */
+.about--timeline .line--v { height: 1640px; }
+
+.about--short .line--v { height: 704px; }            /* How to Unmatch + More Information (1249px frame) */
+
+/* ---------- Paragraph right under a heading ---------- */
+.body-text--plain { top: 50px; }
+.body-text--tight { top: 48px; }
+
+/* ---------- Creation of Program ---------- */
+.block--beginning { top: 88px; }
+.block--founders  { top: 234px; }
+.block--answer    { top: 687px; }
+
+.founders {
+  position: absolute;
+  top: 50px;
+  left: 27px;
+  display: grid;
+  grid-template-columns: repeat(3, 195px);
+  column-gap: 127px;
+}
+
+.founder {
+  margin: 0;
+}
+
+.founder img {
+  display: block;
+  width: 195px;
+  height: 250px;
+  box-sizing: border-box;
+  border: 3.5px solid var(--pink-primary);
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.founder figcaption {
+  margin-top: 7px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 29px;
+  text-align: center;
+}
+
+.body-text--founders { top: 366px; }
+
+/* ---------- Timeline ---------- */
+.block--world  { top: 88px; }
+.block--person { top: 685px; }
+
+.timeline-img {
+  position: absolute;
+  top: 29px;
+  left: 12px;
+  width: 1009px;
+  height: 568px;
+}
+
+.timeline-note {
+  position: absolute;
+  top: 1282px;
+  left: 327px;
+  width: 840px;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 19px;
+}
+
+/* ---------- How to Unmatch ---------- */
+.block--can          { top: 88px; }
+.block--requirements { top: 205px; }
+
+.unmatch-button {
+  position: absolute;
+  top: 382px;
+  left: 274px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 50px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 29px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* second state in the Toggles frame (pink) */
+.unmatch-button:hover,
+.unmatch-button:focus-visible {
+  background: var(--pink-primary);
+  color: var(--baby-pink);
+  outline: none;
+}
+
+/* ---------- "Are you sure?" pop-up ----------
+   Opens when the address ends in #leave (the Unmatch Forum button links there).
+   Yes / No are the two buttons from the "Leaving tab" frame. */
+.leave {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.leave:target {
+  display: flex;
+}
+
+/* the dimmed page behind the pop-up; clicking it closes the pop-up.
+   The dim color is my addition: Figma only shows the white card. */
+.leave-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 50, 96, 0.35);
+}
+
+.leave-card {
+  position: relative;
+  width: 720px;
+  height: 550px;
+  border-radius: 50px;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+}
+
+.leave-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  line-height: 29px;
+  text-align: center;
+}
+
+.leave-line--1 { top: 147px; }
+.leave-line--2 { top: 204px; }
+
+.leave-btn {
+  position: absolute;
+  top: 328px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 75px;
+  border-radius: 15px;
+  background: var(--baby-pink);
+  color: var(--pink-primary);
+  font-weight: 700;
+  line-height: 29px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.leave-btn--yes { left: 63px; }
+.leave-btn--no  { left: 406px; }
+
+/* second state in the Toggles frame (navy text) */
+.leave-btn:hover,
+.leave-btn:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+/* ---------- More Information ---------- */
+.block--project     { top: 88px; }
+.block--prompt      { top: 203px; }
+.block--speculative { top: 339px; }
+
+.quote--prompt {
+  top: 48px;
+}
+
+.quote--prompt::before {
+  height: 50px; /* the red bar spans both lines of the quote */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unmatch-button,
+  .leave-btn {
+    transition: none;
+  }
+}

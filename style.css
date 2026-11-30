@@ -13,13 +13,16 @@
   --baby-pink: #f1dbd8;     /* page background */
   --pink-primary: #e58c8d;  /* card accents, header gradient */
   --sage: #8ca36c;          /* green card accents + hero lines */
-  --apple-red: #ee3b22;     /* pattern borders */
+  --apple-red: #ef3e23;     /* pattern borders */
   --text: #223260;
 
   --font-body: "Korolev", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-heading: "Cesso", Georgia, "Times New Roman", serif;
 
   --page-width: 1440px;
+
+  /* thin outline on every Cesso heading and link; change this one number to adjust all of them */
+  --cesso-stroke: 0.5px;
 
   /* hero rules: change --rule-thickness to make the green lines thicker */
   --rule-thickness: 5px;
@@ -73,8 +76,8 @@ body {
   background: linear-gradient(
     to bottom,
     var(--pink-primary) 0,
-    var(--baby-pink) 150px,
-    var(--baby-pink) calc(100% - 215px),
+    var(--baby-pink) 175px,
+    var(--baby-pink) calc(100% - 165px),
     var(--pink-primary) 100%
   );
 }
@@ -116,6 +119,7 @@ body {
   top: 25px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 1;
   width: 387px;
   height: 50px;
 }
@@ -130,8 +134,10 @@ body {
   position: absolute;
   top: 40px;
   left: calc(50% + 594px); /* 1314px on the 1440 grid, stays in the same spot on wider screens */
+  z-index: 3;
   width: 47px;
   height: 50px;
+  cursor: pointer;
 }
 
 .menu-button img {
@@ -140,14 +146,106 @@ body {
   object-fit: cover;
 }
 
-.menu-button:hover,
-.menu-button:focus-visible {
+.menu-button:hover {
   transform: scale(1.08);
 }
 
-.menu-button:focus-visible {
+/* keyboard focus: the checkbox is what gets focus, so outline the apple */
+.menu-toggle:focus-visible ~ .site-header .menu-button {
   outline: 2px solid var(--apple-red);
   outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* ---------- Dropdown menu (opens with the apple) ----------
+   Built from the "Home Screen - Open Tab" frame in Figma. */
+
+/* the checkbox only stores open/closed; hide it but keep it keyboard-focusable */
+.menu-toggle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the panel sits behind the apple: 203 x 316, starting 136px left of and 15px above it */
+.menu-panel {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  left: calc(50% + 458px); /* 1178px on the 1440 grid */
+  width: 203px;
+  height: 316px;
+  padding: 88px 12px 0 0; /* clears the apple; names sit 12px from the right edge */
+  border-radius: 35px;
+  background: linear-gradient(
+    to bottom,
+    rgba(239, 62, 35, 0.19) 40%,
+    rgba(229, 140, 141, 0.13) 85%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
+  /* closed by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.menu-toggle:checked ~ .site-header .menu-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+.menu-panel a {
+  display: block;
+  height: 54px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  -webkit-text-stroke: 0.25px currentColor; /* menu keeps a thinner stroke than the other Cesso text */
+  font-size: 24px;
+  line-height: 30px;
+  color: #fffae5; /* cream */
+  text-align: right;
+  text-decoration: none;
+}
+
+/* the page you are on turns red (the "Burbuh=About / Forum / Incomp / Career" states) */
+.menu-panel a[aria-current="page"] {
+  color: var(--apple-red);
+}
+
+.menu-panel a:hover,
+.menu-panel a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  outline: none;
+}
+
+/* clicking anywhere outside the menu closes it */
+.menu-scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.menu-toggle:checked ~ .site-header .menu-scrim {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-toggle:checked ~ .site-header .menu-panel {
+    transition: none;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -155,7 +253,8 @@ body {
   position: relative;
   width: 1340px;
   height: 487px;
-  margin: 0 auto;
+  /* Figma puts the cover at y = 158; the header is 165px tall, so pull it up 7px */
+  margin: -7px auto 0;
 }
 
 .hero-img {
@@ -202,7 +301,7 @@ body {
 
 /* ---------- Tagline + red string ---------- */
 .tagline {
-  margin-top: 53px; /* hero bottom (652) -> text (707) */
+  margin-top: 60px; /* +7px to make up for the cover moving up, so the text stays put */
   text-align: center;
 }
 
@@ -223,7 +322,7 @@ body {
   font-weight: 400;
   font-size: 36px;
   text-align: center;
-  -webkit-text-stroke: 0.50px currentColor
+  -webkit-text-stroke: var(--cesso-stroke) currentColor; /* thin outline, same color as the text */
 }
 
 /* full-bleed white pattern band */

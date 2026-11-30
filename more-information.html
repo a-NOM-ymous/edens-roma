@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More Information | Eden's Roma</title>
+  <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
+  <header class="site-header">
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Eden's Roma">
+    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="#">Forum</a>
+      <a href="#">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
+  </header>
+
+  <main class="about about--short">
+    <h1 class="about-title">More Information</h1>
+
+    <!-- red cross lines with diamond end caps -->
+    <span class="line line--h" aria-hidden="true"></span>
+    <span class="line line--v" aria-hidden="true"></span>
+
+    <!-- Side navigation for the About section -->
+    <nav class="side-nav" aria-label="About section">
+      <a href="about.html">About</a>
+      <a href="creation-of-program.html">Creation of<br>Program</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="how-to-unmatch.html">How to<br>Unmatch</a>
+      <a href="more-information.html" aria-current="page">More<br>Information</a>
+    </nav>
+
+    <section class="block block--project" aria-labelledby="project-title">
+      <h2 id="project-title">The Project</h2>
+      <p class="body-text body-text--tight">This project was created for Design and Visual Communications II. The prompt for this project is to help us understand speculative design and creating a &ldquo;What if&rdquo; question to base our project on.</p>
+    </section>
+
+    <section class="block block--prompt" aria-labelledby="prompt-title">
+      <h2 id="prompt-title">The Prompt</h2>
+      <p class="quote quote--prompt">&ldquo;What if a government-support agency was able to pair you with your perfect match in hopes to repopulate the world.&rdquo;</p>
+    </section>
+
+    <section class="block block--speculative" aria-labelledby="speculative-title">
+      <h2 id="speculative-title">What is Speculative Design?</h2>
+      <p class="body-text body-text--tight">Speculative design is using design to explore &ldquo;what if&rdquo; future scenarios. Designers create realistic props and advertisements from this hypothetical future that they imagine. The goal is to spark debate, conversations and make people think about our current world as well as how we should to move forward.</p>
+    </section>
+  </main>
