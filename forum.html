@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forum | Eden's Roma</title>
+  <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="forum.css">
+</head>
+<body>
+
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
+  <header class="site-header">
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Eden's Roma">
+    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html">About</a>
+      <a href="forum.html" aria-current="page">Forum</a>
+      <a href="incompatibility.html">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
+  </header>
+
+  <main class="forum">
+    <h1 class="forum-prompt">
+      <span class="forum-rule forum-rule--left" aria-hidden="true"></span>
+      <span>Which EDENS ROMA forum do you need today?</span>
+      <span class="forum-rule forum-rule--right" aria-hidden="true"></span>
+    </h1>
+
+    <!-- The three forums (pages still to be built) -->
+    <nav class="forum-cards" aria-label="Forums">
+      <a class="forum-card" href="#">
+        <span class="forum-card-face">Foundations<br>Test</span>
+      </a>
+      <a class="forum-card" href="#">
+        <span class="forum-card-face">Values<br>Test</span>
+      </a>
+      <a class="forum-card" href="#">
+        <span class="forum-card-face">Wedding<br>Funding</span>
+      </a>
+    </nav>
+  </main>
+
+</body>
+</html>

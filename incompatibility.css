@@ -1,0 +1,70 @@
+/* =========================================================
+   Eden's Roma: Incompatibility page
+   Built from the "Incompatibility" screenshot (1440 x 1250, desktop)
+   Uses the header from style.css and the card from forum.css
+   ========================================================= */
+
+/* (.forum in forum.css sets the page area: 1440px wide, 1085px tall,
+   starting under the 165px header. Tops below are the design's y minus 165.) */
+
+/* ---------- Title ---------- */
+.incompat-title {
+  position: absolute;
+  top: -41px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 58px;
+  text-align: center;
+  -webkit-text-stroke: var(--cesso-stroke) currentColor;
+}
+
+/* ---------- Red line with diamond end caps ---------- */
+.incompat-line {
+  position: absolute;
+  top: 26px;
+  left: 50px;
+  width: 1340px;
+  height: 4px;
+  background: var(--apple-red);
+}
+
+.incompat-line::before,
+.incompat-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--apple-red);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.incompat-line::before { left: 0; }
+.incompat-line::after  { left: 100%; }
+
+/* ---------- Questions ---------- */
+.incompat-text {
+  position: absolute;
+  top: 52px;
+  left: 289px;
+  width: 880px;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.incompat-text p {
+  margin: 0 0 22px;
+}
+
+/* ---------- The one card, centered like the middle card on the Forum page ---------- */
+.incompat-cards {
+  position: absolute;
+  top: 271px;
+  left: 525px;
+}

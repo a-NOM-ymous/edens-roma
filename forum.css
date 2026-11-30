@@ -1,0 +1,121 @@
+/* =========================================================
+   Eden's Roma: Forum page
+   Built from the "Forum" screenshots (1440 x 1250, desktop)
+   Uses the header, colors and fonts from style.css
+   ========================================================= */
+
+/* The page area starts right under the 165px header, so every top value
+   below is the design's y minus 165. */
+.forum {
+  position: relative;
+  width: var(--page-width);
+  height: 1085px; /* 165px header + 1085px = the 1250px frame */
+  margin: 0 auto;
+}
+
+/* ---------- Question with red lines on both sides ---------- */
+.forum-prompt {
+  position: absolute;
+  top: 27px;
+  left: 312px;
+  width: 816px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 29px;
+  white-space: nowrap;
+}
+
+.forum-rule {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--apple-red);
+}
+
+/* diamond cap on the outer end of each line */
+.forum-rule::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--apple-red);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.forum-rule--left::before  { left: 0; }
+.forum-rule--right::before { left: 100%; }
+
+/* ---------- Forum cards ---------- */
+.forum-cards {
+  position: absolute;
+  top: 131px;
+  left: 81px;
+  display: flex;
+  gap: 54px;
+}
+
+.forum-card {
+  position: relative;
+  display: block;
+  width: 390px;
+  height: 514px;
+  text-decoration: none;
+}
+
+/* the pink block peeking out behind the top and left of the card */
+.forum-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 498px;
+  border-radius: 30px;
+  background: var(--pink-primary);
+}
+
+/* the card itself */
+.forum-card-face {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 374px;
+  height: 497px;
+  box-sizing: border-box;
+  border: 4px solid var(--pink-primary);
+  border-radius: 20px;
+  background: var(--baby-pink);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 58px;
+  text-align: center;
+  -webkit-text-stroke: var(--cesso-stroke) currentColor;
+  transition: background-color 0.25s ease;
+}
+
+/* cream state when you hover over a card or tab to it */
+.forum-card:hover .forum-card-face,
+.forum-card:focus-visible .forum-card-face {
+  background: #fffae5;
+}
+
+.forum-card:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forum-card-face {
+    transition: none;
+  }
+}

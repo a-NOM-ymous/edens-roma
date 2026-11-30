@@ -18,10 +18,9 @@
 .about {
   position: relative;
   width: var(--page-width);
-  height: 1084px; /* 165px header + 1084px = the 1249px Figma frame */
+  height: 1085px; /* 165px header + 1085px = 1250px */
   margin: 0 auto;
 }
-
 /* ---------- Title ---------- */
 .about-title {
   position: absolute;
@@ -152,8 +151,8 @@
   width: 840px;
   font-family: var(--font-text);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 19px;
+  font-size: 18px;
+  line-height: 20px;
 }
 
 
@@ -234,8 +233,8 @@
   width: 840px;
   margin: 0;
   font-family: var(--font-text);
-  font-size: 16px;
-  line-height: 19px;
+  font-size: 18px;
+  line-height: 20px;
 }
 
 /* ---------- How to Unmatch ---------- */
@@ -367,8 +366,8 @@
 
 
 /* ---------- About page: "EDEN'S ROMA" section (the long text under Our Values) ---------- */
-.about--tall { height: 1250px; }
-.about--tall .line--v { height: 1100px; }
+.about--tall { height: 1500px; }
+.about--tall .line--v { height: 1310px; }
 
 .block--eden { top: 500px; }
 
@@ -379,16 +378,52 @@
   width: 840px;
   font-family: var(--font-text);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 19px;
+  font-size: 18px;
+  line-height: 20px;
 }
 
 .body-flow p {
-  margin: 0 0 19px;
+  margin: 0 0 20px;
 }
 
 .body-flow .fine-print {
   margin-bottom: 0;
   font-size: 12px;
   line-height: 15px;
+}
+
+
+/* ---------- About page: text sections stack in one column ----------
+   Every section starts 32px below the end of the one above it (the same
+   gap Mission Statement has before Our Values), whatever the text wraps to. */
+.about-flow {
+  position: absolute;
+  top: 88px;
+  left: 273px;
+  width: 1043px;
+}
+
+.about-flow .block {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: auto;
+  margin-bottom: 32px;
+}
+
+.about-flow .quote {
+  position: relative;
+  top: 0;
+  left: 27px;
+  margin: 30px 0 0;
+}
+
+.about-flow .body-text {
+  position: static;
+  margin: 30px 0 0 27px;
+}
+
+.about-flow .body-flow {
+  position: static;
+  margin: 21px 0 0 27px;
 }

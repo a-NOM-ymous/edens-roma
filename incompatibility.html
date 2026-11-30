@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incompatibility | Eden's Roma</title>
+  <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="forum.css">
+  <link rel="stylesheet" href="incompatibility.css">
+</head>
+<body>
+
+  <!-- Menu toggle: a hidden checkbox powers the open/close with CSS only -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+
+  <!-- Header: logo + apple menu button + dropdown menu -->
+  <header class="site-header">
+    <label class="menu-scrim" for="menu-toggle" aria-hidden="true"></label>
+
+    <a class="logo" href="index.html">
+      <img src="images/logo.png" alt="Eden's Roma">
+    </a>
+
+    <nav class="menu-panel" aria-label="Main menu">
+      <a href="about.html">About</a>
+      <a href="forum.html">Forum</a>
+      <a href="incompatibility.html" aria-current="page">Incompatibility</a>
+      <a href="#">Careers</a>
+    </nav>
+
+    <label class="menu-button" for="menu-toggle">
+      <img src="images/apple-menu.png" alt="Menu">
+    </label>
+  </header>
+
+  <main class="forum incompat">
+    <h1 class="incompat-title">Incompatibility</h1>
+
+    <!-- red line with diamond end caps -->
+    <span class="incompat-line" aria-hidden="true"></span>
+
+    <div class="incompat-text">
+      <p>Before you apply:</p>
+      <p>Have you been with your partner for longer than six months?<br>
+         Have you been in contact with your chaperon for the last six months explaining your incompatibility issues?<br>
+         Do you and your partner both agree to unmatch?</p>
+      <p>If you have answered yes to all of these questions please continue onto the forum below.</p>
+    </div>
+
+    <!-- Same card as on the Forum page (the form page is still to be built) -->
+    <div class="incompat-cards">
+      <a class="forum-card" href="#">
+        <span class="forum-card-face">Incompatibility<br>Forum</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
