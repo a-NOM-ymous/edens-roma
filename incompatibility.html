@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="forum.css">
   <link rel="stylesheet" href="incompatibility.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -23,10 +24,10 @@
     </a>
 
     <nav class="menu-panel" aria-label="Main menu">
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="forum.html">Forum</a>
       <a href="incompatibility.html" aria-current="page">Incompatibility</a>
-      <a href="#">Careers</a>
     </nav>
 
     <label class="menu-button" for="menu-toggle">
@@ -48,13 +49,26 @@
       <p>If you have answered yes to all of these questions please continue onto the forum below.</p>
     </div>
 
-    <!-- Same card as on the Forum page (the form page is still to be built) -->
+    <!-- Same card as on the Forum page; opens the "Are you sure?" pop-up below
+         (no JavaScript: it uses the #leave link) -->
     <div class="incompat-cards">
-      <a class="forum-card" href="#">
+      <a class="forum-card" href="#leave">
         <span class="forum-card-face">Incompatibility<br>Forum</span>
       </a>
     </div>
   </main>
+
+  <!-- "Leaving tab" pop-up: shown when the address ends in #leave -->
+  <div class="leave" id="leave" role="dialog" aria-modal="true" aria-labelledby="leave-text">
+    <a class="leave-scrim" href="#" aria-label="Close"></a>
+    <div class="leave-card">
+      <p id="leave-text" class="leave-line leave-line--1">You are to leave the website and enter the Unmatch Forum</p>
+      <p class="leave-line leave-line--2">Are you sure?</p>
+      <!-- Yes: point this at the Incompatibility Forum page once it is built -->
+      <a class="leave-btn leave-btn--yes" href="#">Yes</a>
+      <a class="leave-btn leave-btn--no" href="#">No</a>
+    </div>
+  </div>
 
 </body>
 </html>

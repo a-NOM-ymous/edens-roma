@@ -68,3 +68,84 @@
   top: 271px;
   left: 525px;
 }
+
+
+/* ---------- "Are you sure?" pop-up ----------
+   Opens when the address ends in #leave (the Incompatibility Forum card links there).
+   Yes / No are the two buttons from the "Leaving tab" frame. */
+.leave {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.leave:target {
+  display: flex;
+}
+
+/* the dimmed page behind the pop-up; clicking it closes the pop-up */
+.leave-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 50, 96, 0.35);
+}
+
+.leave-card {
+  position: relative;
+  width: 720px;
+  height: 550px;
+  border-radius: 50px;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 24px;
+}
+
+.leave-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  line-height: 29px;
+  text-align: center;
+}
+
+.leave-line--1 { top: 147px; }
+.leave-line--2 { top: 204px; }
+
+.leave-btn {
+  position: absolute;
+  top: 328px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 75px;
+  border-radius: 15px;
+  background: var(--baby-pink);
+  color: var(--pink-primary);
+  font-weight: 700;
+  line-height: 29px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.leave-btn--yes { left: 63px; }
+.leave-btn--no  { left: 406px; }
+
+/* second state in the Toggles frame (navy text) */
+.leave-btn:hover,
+.leave-btn:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leave-btn {
+    transition: none;
+  }
+}

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="https://use.typekit.net/umk7omh.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -22,10 +23,10 @@
     </a>
 
     <nav class="menu-panel" aria-label="Main menu">
+      <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="forum.html">Forum</a>
       <a href="incompatibility.html">Incompatibility</a>
-      <a href="#">Careers</a>
     </nav>
 
     <label class="menu-button" for="menu-toggle">
@@ -59,21 +60,9 @@
       <p class="body-text body-text--plain">In order to apply for an unmatch you must provide evidence that you and your current partner have tried to make the relationship work for at least six months. You must also provide evidence that you and your current partner are not compatible with one another.</p>
     </section>
 
-    <!-- Opens the "Are you sure?" pop-up below (no JavaScript: it uses the #leave link) -->
-    <a class="unmatch-button" href="#leave">Unmatch Forum</a>
+    <!-- Goes straight to the Incompatibility page -->
+    <a class="unmatch-button" href="incompatibility.html">Unmatch Forum</a>
   </main>
-
-  <!-- "Leaving tab" pop-up: shown when the address ends in #leave -->
-  <div class="leave" id="leave" role="dialog" aria-modal="true" aria-labelledby="leave-text">
-    <a class="leave-scrim" href="#" aria-label="Close"></a>
-    <div class="leave-card">
-      <p id="leave-text" class="leave-line leave-line--1">You are to leave the website and enter the Unmatch Forum</p>
-      <p class="leave-line leave-line--2">Are you sure?</p>
-      <!-- Yes goes to the Forum page once it is built -->
-      <a class="leave-btn leave-btn--yes" href="forum.html">Yes</a>
-      <a class="leave-btn leave-btn--no" href="#">No</a>
-    </div>
-  </div>
 
 </body>
 </html>
